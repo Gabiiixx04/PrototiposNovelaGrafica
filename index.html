@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bitácora de Gabriel Paspuel sobre la creación de la novela gráfica interactiva El precio de la niebla.">
+  <meta name="theme-color" content="#f5ede1">
+  <title>Resolución de prototipos · Gabriel Paspuel</title>
+  <link rel="icon" type="image/svg+xml" href="./marca.svg">
+  <link rel="preload" href="./media/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./estilos.css">
+  <script src="./archivo.js" defer></script>
+</head>
+<body id="inicio">
+  <a class="skip" href="#indice">Saltar al índice</a>
+  <header class="masthead wrap">
+    <a class="author" href="#inicio"><span class="author-mark" aria-hidden="true">GP</span><span>Gabriel Paspuel</span></a>
+    <a class="masthead-link" href="https://gabiiixx04.github.io/NovelaGraficaGabrielPaspuel/" target="_blank" rel="noopener">Cómic publicado <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> Bitácora de la novela gráfica</p>
+        <h1 id="titulo">Resolución de <em>prototipos</em></h1>
+        <p class="intro">Así se creó <cite>El precio de la niebla</cite>, desde las primeras preguntas hasta la portada animada y la publicación.</p>
+        <a class="primary" href="#indice">Explorar el índice <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-figure">
+        <img src="./media/portada-publicada.webp" width="1440" height="1000" alt="Elías, con abrigo y bufanda, avanza por una calle entre farolas de gas en la portada del cómic." fetchpriority="high">
+        <figcaption><cite>El precio de la niebla</cite><span>Londres, 1875</span></figcaption>
+      </figure>
+    </section>
+    <div class="archive">
+      <aside class="index" id="indice" aria-labelledby="indice-titulo">
+        <div class="index-heading">
+          <h2 id="indice-titulo">Índice</h2>
+          <span>10 etapas</span>
+        </div>
+        <nav aria-label="Índice de la bitácora">
+          <ol><li><a href="#encargo"><span class="index-number">01</span><span>El encargo</span></a></li><li><a href="#primera-web"><span class="index-number">02</span><span>La primera web</span></a></li><li><a href="#resolucion"><span class="index-number">03</span><span>Una viñeta por página</span></a></li><li><a href="#pantalla"><span class="index-number">04</span><span>Imagen a pantalla completa</span></a></li><li><a href="#giro"><span class="index-number">05</span><span>Pasar la hoja</span></a></li><li><a href="#sonido"><span class="index-number">06</span><span>Música y regreso al inicio</span></a></li><li><a href="#acabado"><span class="index-number">07</span><span>Rotulación y carga</span></a></li><li><a href="#acceso"><span class="index-number">08</span><span>Del error 404 a Sites</span></a></li><li><a href="#paginas"><span class="index-number">09</span><span>Cuatro viñetas y más historia</span></a></li><li><a href="#publicacion"><span class="index-number">10</span><span>Portada animada y publicación</span></a></li></ol>
+        </nav>
+      </aside>
+
+      <div class="chronology">
+        <div class="chronology-tools">
+          <p>21 mensajes de texto y una captura de error</p>
+          <button type="button" class="expand" id="expandir" hidden>Abrir todos los mensajes</button>
+        </div>
+        
+      <section class="chapter" id="encargo" aria-labelledby="heading-encargo">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">01</span>
+          <div><h2 id="heading-encargo">El encargo</h2><p>Londres, 1875. El suspense y las decisiones del lector quedaron definidos en el cuestionario, junto con el conflicto de un ladrón de bancos cuya familia intenta frenarlo.</p></div>
+        </div>
+        
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-01">
+          <summary><span class="message-number">01</span><span>Diez preguntas para empezar</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">Necesito realizar una novela grafica interactiva con imagenes y texto, en el que los usuarios puedan decidir por donde transcurre parte de la trama y con diferentes finales, tiene que ser un comic de viñetas, hazme 10 preguntas con informacion necesaria</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-02">
+          <summary><span class="message-number">02</span><span>Respuestas al cuestionario</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">1. Leeran el comic gente de todos los publicos y quiero que sientan suspense,drama e intriga. 2. Suspense. 3. la historia debe transcurrir en Londres en 1875, protagoniza la historia un ladron de bancos que quiere hacer un atraco historico y se lo impide su familia. 4. me gustaria que decidiera si realiza el atraco o no, el destino posterior despues de hacer o no el atraco, y el final tiene que decidirlo tambien. 5. Dos finales y tienen que ser vidas completamente diferentes , en una tiene que haber hecho el atraco y tiene que vivir en la sombra y en el otro no tiene que haberlo hecho y tiene que buscar un nuevo trabajo. 6.  tiene que durar unos 10 minutos de lectura aproximadamente.  7. Dibujo realista y colores llamativos. 8. Combinacion de ambos. 9. El comic tiene que leerse en una pagina web. 10. Los requisitos son los ya dichos y no tengo ningun material.</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-03">
+          <summary><span class="message-number">03</span><span>Redacción del prompt</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">Con toda esta informacion generame un prompt</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="primera-web" aria-labelledby="heading-primera-web">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">02</span>
+          <div><h2 id="heading-primera-web">La primera web</h2><p>El encargo convirtió las respuestas en un lector web con ilustraciones, narración y decisiones. La primera prueba se conserva en una captura.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/primera-captura.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Primer lector (nueva pestaña)">
+            <img src="media/primera-captura.webp" alt="Captura del primer lector ilustrado en ordenador" width="1086" height="1440" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Captura de archivo</p>
+            <h3>Primer lector</h3>
+            <p class="result-description">La primera prueba de lectura documentada.</p>
+            <a class="open-link" href="media/primera-captura.webp" target="_blank" rel="noopener">Ampliar captura <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-04">
+          <summary><span class="message-number">04</span><span>Encargo de la novela gráfica</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">Crea desde cero una novela gráfica interactiva en español para una página web. Inventa un título original y escribe una historia de suspense, drama e intriga, apta para todos los públicos. Cada recorrido debe durar aproximadamente 10 minutos de lectura, desde la primera viñeta hasta uno de los finales.
+
+La historia transcurre en Londres en 1875. El protagonista es un ladrón de bancos que sueña con cometer un atraco que pase a la historia. Su familia descubre sus intenciones e interviene para impedírselo. Da a los personajes motivos creíbles y haz que el conflicto familiar influya en las decisiones y sus consecuencias.
+
+Organiza la historia en escenas compuestas por viñetas ilustradas. Combina globos de diálogo con recuadros de narración. Usa un estilo de dibujo realista con colores llamativos y mantén la coherencia de los personajes y el vestuario. Recrea el Londres victoriano con detalles como el alumbrado de gas, los carruajes y las calles adoquinadas.
+
+Incluye tres momentos de decisión interactiva.
+
+1. El lector decide si el protagonista lleva a cabo el atraco o renuncia a él.
+2. En cada ruta, el lector decide qué hará después el protagonista. Haz que esa elección cambie escenas, relaciones o consecuencias que se vean en las viñetas siguientes.
+3. Antes del desenlace, el lector puede confirmar la vida que ha elegido o volver al momento del atraco para tomar la otra ruta.
+
+Escribe exactamente dos finales, con vidas claramente distintas.
+
+- Si comete el atraco, el protagonista consigue dar el golpe y se ve obligado a vivir en la sombra. Muestra qué le cuesta esa nueva vida.
+- Si renuncia al atraco, el protagonista empieza a buscar un nuevo trabajo. Muestra cómo afronta la incertidumbre de empezar de nuevo y cómo cambia su relación con su familia.
+
+Entrega una página web funcional con las ilustraciones incorporadas, texto legible en móviles y ordenadores, botones claros para tomar cada decisión y una opción para reiniciar y explorar el otro final.</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="resolucion" aria-labelledby="heading-resolucion">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">03</span>
+          <div><h2 id="heading-resolucion">Una viñeta por página</h2><p>La navegación pasó a una imagen por pantalla, con los textos integrados y botones para avanzar y retroceder. Los primeros avisos de funcionamiento llevaron a corregir el ajuste y preparar ilustraciones en alta resolución.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/alta-resolucion.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Lector con ilustraciones HD (nueva pestaña)">
+            <img src="media/alta-resolucion.webp" alt="Viñeta ilustrada con narración y navegación inferior" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Lector con ilustraciones HD</h3>
+            <p class="result-description">Muestra el ajuste de la imagen y la navegación entre viñetas.</p>
+            <a class="open-link" href="prototipos/alta-resolucion/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-05">
+          <summary><span class="message-number">05</span><span>Una imagen por página</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">Necesito que la imagen sea a pantalla completa y los cuadros de dialogo esten dentro de la imagen formato comic, tambien quiero que sea viñeta a viñeta e ir pasando pagina a pagina es decir por cada imagen que sea una pagina y tambien quiero que el formato incluya botones de ir hacia delante o hacia atras</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-06">
+          <summary><span class="message-number">06</span><span>Primer aviso de funcionamiento</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">no funciona</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-07">
+          <summary><span class="message-number">07</span><span>Ajuste de tamaño y resolución</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">las imagenes no estan ajustadas correctamente(son mas grandes que la pantalla), ajustalas y la calidad necesito que sea al menos en 1080p</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="pantalla" aria-labelledby="heading-pantalla">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">04</span>
+          <div><h2 id="heading-pantalla">Imagen a pantalla completa</h2><p>La ilustración pasó a ocupar toda la ventana. El encuadre se adaptó al tamaño de la pantalla y los textos quedaron sobre la escena.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/pantalla-completa.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Ilustración a toda pantalla (nueva pestaña)">
+            <img src="media/pantalla-completa.webp" alt="Calle victoriana ilustrada a pantalla completa" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Ilustración a toda pantalla</h3>
+            <p class="result-description">La calle victoriana llena la pantalla desde la primera viñeta.</p>
+            <a class="open-link" href="prototipos/pantalla-completa/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-08">
+          <summary><span class="message-number">08</span><span>La imagen llena la pantalla</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">no me estas entendiendo, la imagen tiene que ocupar toda la pagina y debe tener la mayor calidad y tiene que tener todo lo pedido anteriormente</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="giro" aria-labelledby="heading-giro">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">05</span>
+          <div><h2 id="heading-giro">Pasar la hoja</h2><p>Se incorporó un giro al avanzar y retroceder. La imagen siguiente se prepara antes del cambio para mantener la continuidad de lectura.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/paso-de-hoja.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Lector con giro de página (nueva pestaña)">
+            <img src="media/paso-de-hoja.webp" alt="Captura de la animación durante un cambio de página" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Lector con giro de página</h3>
+            <p class="result-description">Avanza una viñeta y vuelve para ver la transición en ambos sentidos.</p>
+            <a class="open-link" href="prototipos/paso-de-hoja/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-09">
+          <summary><span class="message-number">09</span><span>Transición al pasar la hoja</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">no se redimensiona bien necesito que el paso de pagina a pagina haga una transicion como de paso de hoja y que cada imagen funcione bien porque en el paso de pagina no funciona bien</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="sonido" aria-labelledby="heading-sonido">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">06</span>
+          <div><h2 id="heading-sonido">Música y regreso al inicio</h2><p>Cada viñeta incorporó una salida a la portada. El lector puede activar la música de ambiente, silenciarla y ajustar el volumen durante la lectura.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/musica-ambiente.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Lector con controles de sonido (nueva pestaña)">
+            <img src="media/musica-ambiente.webp" alt="Viñeta con los controles de sonido e inicio visibles" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Lector con controles de sonido</h3>
+            <p class="result-description">El reproductor y el botón de inicio están disponibles durante la lectura.</p>
+            <a class="open-link" href="prototipos/musica-ambiente/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-10">
+          <summary><span class="message-number">10</span><span>Inicio, música y volumen</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">quiero un boton que aparezca en todas las viñetas en el que pueda volver a la pagina principal, y quiero que haya musica de ambiente en todo el comic con opcion de silenciarla y regular el volumen </blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="acabado" aria-labelledby="heading-acabado">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">07</span>
+          <div><h2 id="heading-acabado">Rotulación y carga</h2><p>Los bocadillos y las cartelas adoptaron una rotulación de cómic en todo el recorrido. Los avisos de carga llevaron a preparar imágenes AVIF, versiones de respaldo y prioridad para la primera ilustración.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/rotulacion.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Rotulación de cómic (nueva pestaña)">
+            <img src="media/rotulacion.webp" alt="Viñeta con bocadillos y cartelas de narración" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Rotulación de cómic</h3>
+            <p class="result-description">Los diálogos y la narración se colocan dentro de la ilustración.</p>
+            <a class="open-link" href="prototipos/rotulacion/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article>
+        <article class="result">
+          <a class="result-image" href="media/carga-optimizada.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Versión con carga optimizada (nueva pestaña)">
+            <img src="media/carga-optimizada.webp" alt="Viñeta cargada correctamente tras optimizar las imágenes" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Versión con carga optimizada</h3>
+            <p class="result-description">Conserva la rotulación y cambia cómo se sirven las ilustraciones.</p>
+            <a class="open-link" href="prototipos/carga-optimizada/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-11">
+          <summary><span class="message-number">11</span><span>Acabado de cómic en todas las viñetas</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">ahora necesito que toda la novela sea formato comic y mantenga la buena calidad de imagenes</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-12">
+          <summary><span class="message-number">12</span><span>Continuar el trabajo</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">sigue con la tarea antes pedida</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-13">
+          <summary><span class="message-number">13</span><span>Problema de carga</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">no carga bien</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-14">
+          <summary><span class="message-number">14</span><span>El contenido sigue sin cargar</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">no me carga el contenido</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="acceso" aria-labelledby="heading-acceso">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">08</span>
+          <div><h2 id="heading-acceso">Del error 404 a Sites</h2><p>El enlace de vista previa devolvió un 404. Tras confirmar una copia en Drive y detectar que correspondía a una versión anterior, se preparó un enlace directo en Sites.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/edicion-sites.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Primera edición en Sites (nueva pestaña)">
+            <img src="media/edicion-sites.webp" alt="Primera edición en Sites con una viñeta a pantalla completa" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Primera edición en Sites</h3>
+            <p class="result-description">Es la copia de la primera publicación en Sites, con una viñeta a pantalla completa.</p>
+            <a class="open-link" href="prototipos/edicion-sites/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-15">
+          <summary><span class="message-number">15</span><span>Captura del error 404</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><p>La captura compartida en el hilo mostraba estos mensajes del navegador.</p><blockquote lang="en">404 Not found<br>No portal here</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-16">
+          <summary><span class="message-number">16</span><span>Confirmación para guardar una copia</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">si</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-17">
+          <summary><span class="message-number">17</span><span>Acceso a la web actualizada</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">es la version anterior, dame la pagina web formato comic pedida por aqui</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="paginas" aria-labelledby="heading-paginas">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">09</span>
+          <div><h2 id="heading-paginas">Cuatro viñetas y más historia</h2><p>Primero se compusieron páginas de cuatro viñetas con disposiciones variadas. Después se mantuvo el formato mientras se amplió el contexto familiar y las consecuencias de las decisiones de Elías.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/cuatro-vinetas.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Páginas de cuatro viñetas (nueva pestaña)">
+            <img src="media/cuatro-vinetas.webp" alt="Composición en pantalla con cuatro viñetas y cartelas separadas" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Páginas de cuatro viñetas</h3>
+            <p class="result-description">La composición cambia de página a página y cada viñeta tiene su espacio de lectura.</p>
+            <a class="open-link" href="prototipos/cuatro-vinetas/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article>
+        <article class="result">
+          <a class="result-image" href="media/historia-ampliada.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de Edición con más historia (nueva pestaña)">
+            <img src="media/historia-ampliada.webp" alt="Página de la edición ampliada con diálogos entre personajes" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Prototipo navegable</p>
+            <h3>Edición con más historia</h3>
+            <p class="result-description">Las escenas añadidas explican qué mueve a Elías y qué arriesga su familia.</p>
+            <a class="open-link" href="prototipos/historia-ampliada/" target="_blank" rel="noopener">Abrir prototipo <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-18">
+          <summary><span class="message-number">18</span><span>Cuatro viñetas por página</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">necesito que sea formato comic, varias viñetas en misma pagina con diferentes disposiciones y que todo se vea con buena disposicion a escala y con la maxima calidad posible, que los bocadillos y recuadros no se pisen en las diferentes viñetas, alomejor tienes que generar mas imagenes para que quepan mejor los recuadros de dialogo y se vea mejor en cada pagina, en cada pagina tienen que caber 4 viñetas que ocupen toda la pantalla </blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-19">
+          <summary><span class="message-number">19</span><span>Más contexto para la historia</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">No tiene mucho sentido el comic mejora la historia, se necesita mas contexto en la historia pero el formato esta perfecto, solo necesito que mejores la historia haciendola mas completa con mas informacion</blockquote></div>
+        </details>
+        </div>
+      </section>
+      <section class="chapter" id="publicacion" aria-labelledby="heading-publicacion">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">10</span>
+          <div><h2 id="heading-publicacion">Portada animada y publicación</h2><p>El último encargo retiró las condiciones sobre el número de viñetas, la duración y la cantidad de finales. Elías pasó a moverse en la portada de entrada y la web se publicó en GitHub Pages.</p></div>
+        </div>
+        <div class="gallery">
+        <article class="result">
+          <a class="result-image" href="media/edicion-publicada.webp" target="_blank" rel="noopener" aria-label="Ampliar captura de El precio de la niebla (nueva pestaña)">
+            <img src="media/edicion-publicada.webp" alt="Elías avanza por una calle victoriana en la portada publicada" width="1440" height="900" loading="lazy" decoding="async">
+          </a>
+          <div class="result-body">
+            <p class="result-kind">Edición publicada</p>
+            <h3>El precio de la niebla</h3>
+            <p class="result-description">La portada animada abre la edición publicada del cómic.</p>
+            <a class="open-link" href="https://gabiiixx04.github.io/NovelaGraficaGabrielPaspuel/" target="_blank" rel="noopener">Abrir cómic <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+          </div>
+        </article></div>
+        <div class="prompt-list" aria-label="Mensajes originales">
+          
+        <details class="prompt" id="mensaje-20">
+          <summary><span class="message-number">20</span><span>Portada animada y publicación</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">Ahora quita lo de cuatro viñetas por pagina y lo de 10 minutos por recorrido y 2 finales y haz una portada en la que salga el personaje en movimiento y sube toda la web al repositorio NovelaGraficaGabrielPaspuel y despliegala en pages como pagina estatica del repositorio</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-21">
+          <summary><span class="message-number">21</span><span>Elías se mueve en la portada</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">la portada de elias en movimiento debe ser la portada de la pagina web</blockquote></div>
+        </details>
+        <details class="prompt" id="mensaje-22">
+          <summary><span class="message-number">22</span><span>Confirmación de acceso</span><span class="toggle-icon" aria-hidden="true"></span></summary>
+          <div class="prompt-content"><blockquote class="verbatim">ya esta </blockquote></div>
+        </details>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer wrap">
+    <div><p class="footer-title">El precio de la niebla</p><p>Autoría de Gabriel Paspuel</p></div>
+    <div class="footer-links">
+      <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel" target="_blank" rel="noopener">Repositorio <svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> (nueva pestaña)</span></a>
+      <a href="#inicio">Volver arriba <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+</body>
+</html>

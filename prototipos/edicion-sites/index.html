@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d1921">
+  <meta name="description" content="Una novela gráfica interactiva ambientada en el Londres de 1875. Elige el destino de Elías Vale.">
+  <title>El precio de la niebla</title>
+  <link rel="stylesheet" href="comic.css">
+<style>#descargar{display:none!important}</style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header" id="barra-portada">
+    <div class="masthead">
+      <button class="wordmark" id="ir-portada" type="button" aria-label="El precio de la niebla, portada">
+        <span class="clock" aria-hidden="true"></span>
+        <span>El precio de la niebla</span>
+      </button>
+      <nav class="site-controls" aria-label="Controles de lectura">
+        <button class="quiet-button music-trigger" type="button" aria-label="Música de ambiente" aria-expanded="false" aria-controls="controles-musica" data-musica>
+          <span class="music-icon" aria-hidden="true">♪</span><span>Música</span>
+        </button>
+        <button class="quiet-button" type="button" data-guia>
+          <span class="help-icon" aria-hidden="true">?</span> Cómo se lee
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="portada" aria-labelledby="titulo">
+      <div class="cover">
+        <picture class="cover-responsive">
+          <source media="(max-width: 680px) and (orientation: portrait)" type="image/avif" srcset="../../media/recursos/39f9b4e69439c858e3c1.avif">
+          <source media="(max-width: 680px) and (orientation: portrait)" srcset="../../media/recursos/845c8aaa612d26bdec0c.webp">
+          <source type="image/avif" srcset="../../media/recursos/a9ae17644b55e34f095f.avif">
+          <img class="cover-art" src="../../media/recursos/88d27f7fdc6e5fff89cd.webp" width="3240" height="2160" alt="" fetchpriority="high">
+        </picture>
+        <div class="cover-inner">
+          <div class="cover-copy">
+            <p class="eyebrow">Londres, 1875</p>
+            <h1 id="titulo" tabindex="-1">El precio <em>de la niebla</em></h1>
+            <p class="synopsis">Elías Vale quiere que Londres recuerde su nombre. Su familia solo quiere que vuelva a casa.</p>
+            <div class="cover-actions">
+              <button id="empezar" class="button button-primary" type="button" data-inicia-musica>
+                <span id="etiqueta-empezar">Empezar a leer</span>
+              </button>
+              <button id="desde-inicio" class="quiet-button" type="button" data-inicia-musica hidden>Desde el inicio</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cover-notes">
+        <p>Novela gráfica interactiva</p>
+        <div class="metadata">
+          <span><span class="clock" aria-hidden="true"></span>10 min por recorrido</span>
+          <span><span class="branch-icon" aria-hidden="true"></span>2 finales</span>
+        </div>
+        <a id="descargar" href="https://gabiiixx04.github.io/NovelaGraficaGabrielPaspuel/" download="El precio de la niebla.html">
+          Descargar cómic
+        </a>
+      </div>
+      <noscript><p class="noscript">Activa JavaScript en tu navegador para leer y elegir el rumbo de la historia.</p></noscript>
+    </section>
+
+    <section id="lector" class="reader" aria-labelledby="nombre-escena" hidden>
+      <article id="pagina" class="comic-page">
+        <header class="reader-header">
+          <div class="reader-bar">
+            <button id="volver-portada" class="quiet-button reader-home" type="button" aria-label="Volver a la portada">
+              Portada
+            </button>
+            <h1 id="nombre-escena" tabindex="-1"></h1>
+            <div class="reader-tools">
+              <button class="quiet-button music-trigger" type="button" aria-label="Música de ambiente" aria-expanded="false" aria-controls="controles-musica" data-musica>
+                <span class="music-icon" aria-hidden="true">♪</span><span>Música</span>
+              </button>
+              <button id="reiniciar" class="quiet-button" type="button" aria-label="Reiniciar lectura" title="Reiniciar lectura">
+                <span class="control-icon" aria-hidden="true">↺</span><span class="reader-label">Reiniciar</span>
+              </button>
+              <button id="pantalla-completa" class="quiet-button" type="button" aria-label="Pantalla completa" title="Pantalla completa" aria-pressed="false" hidden>
+                <span class="fullscreen-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div id="ilustracion" class="page-art">
+          <img id="imagen-vineta" width="2160" height="2160" alt="">
+          <span id="efecto-sonoro" class="comic-sound" hidden></span>
+        </div>
+        <div id="texto-en-imagen" class="script-dock">
+          <div id="guion" class="page-script" role="region" aria-label="Diálogo y narración"></div>
+          <button id="mas-texto" class="more-text" type="button" aria-controls="guion" hidden>Más texto ↓</button>
+        </div>
+
+        <nav class="reader-navigation" aria-label="Navegación por páginas">
+          <div class="reader-bar">
+            <button id="pagina-anterior" class="button button-secondary" type="button">
+              Anterior
+            </button>
+            <div class="reader-position">
+              <p id="progreso-texto" aria-live="polite" aria-atomic="true"></p>
+              <button id="cambiar-decision" class="quiet-button" type="button" hidden>Cambiar decisión</button>
+            </div>
+            <button id="pagina-siguiente" class="button button-primary" type="button">
+              <span id="etiqueta-siguiente">Siguiente</span>
+            </button>
+          </div>
+        </nav>
+      </article>
+    </section>
+  </main>
+
+  <audio id="banda-sonora" preload="none" loop>
+    <source src="../../media/recursos/2c604528f47b400f2b40.ogg" type="audio/ogg; codecs=opus">
+    <source src="../../media/recursos/553f60e4ff445f326d37.mp3" type="audio/mpeg">
+  </audio>
+  <section id="controles-musica" class="music-panel" aria-labelledby="titulo-musica" hidden>
+    <div class="music-panel-heading">
+      <h2 id="titulo-musica">Música de ambiente</h2>
+      <button id="cerrar-musica" class="quiet-button" type="button" aria-label="Cerrar controles de música">×</button>
+    </div>
+    <div class="music-volume">
+      <label for="volumen-musica">Volumen</label>
+      <output id="nivel-musica" for="volumen-musica">35 %</output>
+    </div>
+    <input id="volumen-musica" type="range" min="0" max="100" step="1" value="35">
+    <button id="silenciar-musica" class="button button-secondary" type="button">Activar música</button>
+    <p id="aviso-musica" role="status" hidden></p>
+  </section>
+
+  <div id="aviso-lectura" class="reading-notice" hidden>
+    <p id="mensaje-lectura" role="status"></p>
+    <button id="reintentar-lectura" class="quiet-button" type="button" hidden>Reintentar</button>
+  </div>
+
+  <dialog id="opciones" class="story-dialog" aria-labelledby="pregunta">
+    <div class="guide-content">
+      <form method="dialog">
+        <button class="quiet-button close-guide" aria-label="Cerrar opciones" type="submit">×</button>
+      </form>
+      <h2 id="pregunta" tabindex="-1"></h2>
+      <p id="resumen-final" hidden></p>
+      <div id="elecciones" class="choices"></div>
+    </div>
+  </dialog>
+
+  <dialog id="guia" aria-labelledby="titulo-guia">
+    <div class="guide-content">
+      <form method="dialog">
+        <button class="quiet-button close-guide" aria-label="Cerrar la guía" type="submit">×</button>
+      </form>
+      <h2 id="titulo-guia">Cómo se lee</h2>
+      <p>Cada página muestra una viñeta. Usa los botones Anterior y Siguiente para pasar de página. Cuando aparezca Decidir, puedes elegir qué hará Elías.</p>
+      <p>Al avanzar hacia un final puedes confirmarlo o volver a la decisión frente al banco. Usa <strong>Reiniciar</strong> para volver a la primera viñeta.</p>
+      <form method="dialog">
+        <button class="button button-primary" type="submit">Entendido</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="historia-comic.js"></script>
+  <script src="lector.js"></script>
+  <script src="musica.js"></script>
+</body>
+</html>
