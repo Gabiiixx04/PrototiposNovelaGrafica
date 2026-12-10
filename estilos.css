@@ -82,7 +82,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--accent);
   font: 1.15rem/1 var(--serif);
 }
+.masthead-nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 29px); }
 .masthead-link, .open-link { color: var(--accent-dark); }
+.masthead-link { gap: 0; min-height: 44px; white-space: nowrap; }
+.masthead-link svg { margin-inline-start: 7px; }
+.masthead-code { text-decoration: underline; text-underline-offset: .28em; }
 .masthead-link:is(:hover, :focus-visible), .open-link:is(:hover, :focus-visible), .footer-links a:hover { text-decoration: underline; text-underline-offset: .25em; }
 :is(.masthead-link, .open-link, .footer-links) svg { width: 15px; height: 15px; }
 
@@ -263,64 +267,84 @@ h1 em { display: block; color: var(--accent); }
 
 .code-index {
   padding: 11px 0;
-  margin-bottom: 24px;
+  margin-bottom: 27px;
   border-block: 1px solid var(--line);
 }
 .code-index ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px 16px;
+  gap: 5px 18px;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 .code-index a {
   display: inline-block;
-  padding-block: 7px;
+  padding-block: 8px;
   color: var(--accent-dark);
   font-size: .85rem;
   font-weight: 720;
   text-underline-offset: .23em;
 }
-.technical-topics { display: grid; gap: 15px; }
+.technical-revision a { color: var(--accent-dark); font-size: .88rem; font-weight: 720; text-underline-offset: .24em; }
+.technical-topics { display: grid; gap: 36px; }
 .technical-topic {
   min-width: 0;
-  padding: clamp(15px, 3vw, 29px);
-  border: 1px solid var(--line);
-  background: var(--surface);
   scroll-margin-top: 20px;
 }
-.technical-topic h3 { font-size: clamp(1.95rem, 3.2vw, 2.7rem); line-height: 1; }
+.technical-topic h3 { font-size: clamp(2.15rem, 3.6vw, 2.95rem); line-height: 1; }
 .technical-topic p { max-width: 78ch; margin: 11px 0 0; color: var(--muted); }
-.technical-topic p code, .storage-keys code {
+.technical-topic p code {
   padding: .08em .3em;
   background: var(--soft);
   color: var(--ink);
   font-size: .91em;
   overflow-wrap: anywhere;
 }
+.technical-topic .technical-intro { margin-bottom: 16px; }
+.code-card {
+  min-width: 0;
+  padding: clamp(12px, 2.7vw, 24px);
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.code-card h4 { margin: 0; font: 400 clamp(1.55rem, 2.7vw, 2.23rem)/1.07 var(--serif); }
+.code-card .code-symbol { margin-top: 7px; color: var(--accent-dark); font-size: .95rem; }
+.code-card .code-symbol code { color: inherit; }
 .technical-topic .technical-references { font-size: .86rem; }
 .technical-references a { color: var(--accent-dark); font-weight: 720; text-underline-offset: .24em; }
-.code-example { margin: 17px 0 0; background: #2b2023; color: #f9e8d8; }
-.code-example figcaption {
-  padding: 9px 14px;
-  border-bottom: 1px solid #6b5153;
-  color: #f3c7b1;
-  font-size: .82rem;
+.code-shot { margin: 16px 0 0; overflow: hidden; border: 1px solid #52414c; border-radius: 4px; background: #261e24; }
+.code-shot picture { display: block; }
+.code-shot img { width: 100%; height: auto; }
+.code-shot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border-top: 1px solid #5b4755;
+  background: #322631;
+  color: #f1dbc9;
+  font-size: .8rem;
   font-weight: 730;
 }
-.code-example figcaption a { text-underline-offset: .24em; }
-.code-example :is(a, pre):focus-visible { outline: 2px solid #f3c7b1; outline-offset: -2px; }
-.code-example pre {
-  margin: 0;
-  padding: 12px 14px 15px;
+.code-shot figcaption a { padding-block: 4px; text-underline-offset: .24em; }
+.code-shot a:focus-visible { outline-color: #f3c7b1; }
+.code-transcript { margin-top: 9px; color: var(--muted); font-size: .88rem; }
+.code-transcript summary { width: fit-content; padding: 4px 0; cursor: pointer; }
+.code-transcript summary:hover { color: var(--accent-dark); }
+.code-transcript pre {
+  margin: 6px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
   font: .81rem/1.65 ui-monospace, Consolas, monospace;
   overflow-x: auto;
   tab-size: 2;
 }
-.storage-keys { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 16px 0 0; }
-.storage-keys dt { font-weight: 750; }
-.storage-keys dd { margin: 0; font-size: .92rem; }
 
 .footer {
   display: flex;
@@ -348,6 +372,7 @@ h1 em { display: block; color: var(--accent); }
   .masthead { min-height: 63px; }
   .author, .masthead-link { font-size: .8rem; }
   .author-mark { width: 31px; height: 31px; }
+  .masthead-suffix { display: none; }
   .hero { grid-template-columns: 1fr; }
   h1 { font-size: clamp(3.4rem, 12vw, 5.2rem); }
   .eyebrow { margin-bottom: 14px; font-size: .66rem; }
