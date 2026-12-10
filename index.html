@@ -8,7 +8,7 @@
   <title>Resolución de prototipos · Gabriel Paspuel</title>
   <link rel="icon" type="image/svg+xml" href="./marca.svg">
   <link rel="preload" href="./media/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./estilos.css">
+  <link rel="stylesheet" href="./estilos.css?v=2">
   <script src="./archivo.js" defer></script>
 </head>
 <body id="inicio">
@@ -35,10 +35,10 @@
       <aside class="index" id="indice" aria-labelledby="indice-titulo">
         <div class="index-heading">
           <h2 id="indice-titulo">Índice</h2>
-          <span>10 etapas</span>
+          <span>11 apartados</span>
         </div>
         <nav aria-label="Índice de la bitácora">
-          <ol><li><a href="#encargo"><span class="index-number">01</span><span>El encargo</span></a></li><li><a href="#primera-web"><span class="index-number">02</span><span>La primera web</span></a></li><li><a href="#resolucion"><span class="index-number">03</span><span>Una viñeta por página</span></a></li><li><a href="#pantalla"><span class="index-number">04</span><span>Imagen a pantalla completa</span></a></li><li><a href="#giro"><span class="index-number">05</span><span>Pasar la hoja</span></a></li><li><a href="#sonido"><span class="index-number">06</span><span>Música y regreso al inicio</span></a></li><li><a href="#acabado"><span class="index-number">07</span><span>Rotulación y carga</span></a></li><li><a href="#acceso"><span class="index-number">08</span><span>Del error 404 a Sites</span></a></li><li><a href="#paginas"><span class="index-number">09</span><span>Cuatro viñetas y más historia</span></a></li><li><a href="#publicacion"><span class="index-number">10</span><span>Portada animada y publicación</span></a></li></ol>
+          <ol><li><a href="#encargo"><span class="index-number">01</span><span>El encargo</span></a></li><li><a href="#primera-web"><span class="index-number">02</span><span>La primera web</span></a></li><li><a href="#resolucion"><span class="index-number">03</span><span>Una viñeta por página</span></a></li><li><a href="#pantalla"><span class="index-number">04</span><span>Imagen a pantalla completa</span></a></li><li><a href="#giro"><span class="index-number">05</span><span>Pasar la hoja</span></a></li><li><a href="#sonido"><span class="index-number">06</span><span>Música y regreso al inicio</span></a></li><li><a href="#acabado"><span class="index-number">07</span><span>Rotulación y carga</span></a></li><li><a href="#acceso"><span class="index-number">08</span><span>Del error 404 a Sites</span></a></li><li><a href="#paginas"><span class="index-number">09</span><span>Cuatro viñetas y más historia</span></a></li><li><a href="#publicacion"><span class="index-number">10</span><span>Portada animada y publicación</span></a></li><li><a href="#codigo"><span class="index-number">11</span><span>Código y arquitectura</span></a></li></ol>
         </nav>
       </aside>
 
@@ -374,6 +374,139 @@ Entrega una página web funcional con las ilustraciones incorporadas, texto legi
         </details>
         </div>
       </section>
+      <section class="chapter technical" id="codigo" aria-labelledby="heading-codigo">
+        <div class="chapter-heading">
+          <span class="chapter-number" aria-hidden="true">11</span>
+          <div>
+            <h2 id="heading-codigo">Código y arquitectura</h2>
+            <p>Así funciona la versión publicada de <cite>El precio de la niebla</cite>. Cada fragmento enlaza con las líneas del archivo original en GitHub.</p>
+          </div>
+        </div>
+
+        <nav class="code-index" aria-label="Índice técnico">
+          <ul>
+            <li><a href="#navegacion-y-decisiones">Navegación y decisiones</a></li>
+            <li><a href="#almacenamiento">Almacenamiento</a></li>
+            <li><a href="#archivos">Manejo de archivos</a></li>
+            <li><a href="#backend">Backend</a></li>
+            <li><a href="#base-de-datos">Base de datos</a></li>
+          </ul>
+        </nav>
+
+        <div class="technical-topics">
+          <section class="technical-topic" id="navegacion-y-decisiones" aria-labelledby="heading-navegacion">
+            <h3 id="heading-navegacion">Navegación y decisiones</h3>
+            <p><code>mostrarOpciones()</code> crea un botón para cada alternativa. <code>avanzarPágina()</code> reutiliza el camino que ya elegiste o lo corta en el punto donde cambias de decisión. <code>abrirPágina()</code> prepara las ilustraciones y monta la hoja. <code>pasarHoja()</code> anima el giro si los ajustes de movimiento del navegador lo permiten.</p>
+            <figure class="code-example">
+              <figcaption><a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L440-L446" target="_blank" rel="noopener">lector.js, líneas 440–446<span class="sr-only"> (nueva pestaña)</span></a></figcaption>
+              <pre tabindex="0" aria-label="lector.js, líneas 440–446"><code>function avanzarPágina(destino, enfocar = false) {
+  const índice = lectura.índice + 1;
+  const camino = lectura.camino[índice] === destino
+    ? lectura.camino
+    : [...lectura.camino.slice(0, índice), destino];
+  abrirPágina(camino, índice, 1, enfocar);
+}</code></pre>
+            </figure>
+            <p class="technical-references">Ver en GitHub
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L454-L479" target="_blank" rel="noopener">Botones de decisión<span class="sr-only"> (nueva pestaña)</span></a>,
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L367-L409" target="_blank" rel="noopener">apertura de una página<span class="sr-only"> (nueva pestaña)</span></a> y
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L328-L349" target="_blank" rel="noopener">giro de hoja<span class="sr-only"> (nueva pestaña)</span></a>.
+            </p>
+            <p><code>dibujarPanel()</code> añade la ilustración, los bocadillos y la lupa. En la portada, <code>animarPortada()</code> añade la clase que hace arrancar la animación de Elías.</p>
+            <p class="technical-references">Ver en GitHub
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L274-L308" target="_blank" rel="noopener">Montaje de las viñetas<span class="sr-only"> (nueva pestaña)</span></a>,
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L598-L608" target="_blank" rel="noopener">inicio del movimiento<span class="sr-only"> (nueva pestaña)</span></a> y
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/comic.css#L242-L258" target="_blank" rel="noopener">animación CSS<span class="sr-only"> (nueva pestaña)</span></a>.
+            </p>
+          </section>
+
+          <section class="technical-topic" id="almacenamiento" aria-labelledby="heading-almacenamiento">
+            <h3 id="heading-almacenamiento">Almacenamiento de datos</h3>
+            <p>El navegador conserva el avance mediante <code>localStorage</code>. <code>mostrarPágina()</code> llama a <code>guardarLectura()</code>, que convierte a JSON la ruta elegida (<code>camino</code>), la posición actual (<code>índice</code>) y los desenlaces vistos (<code>finales</code>). Al volver, <code>recuperarLectura()</code> valida esos datos y permite continuar desde la portada.</p>
+            <figure class="code-example">
+              <figcaption><a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L136-L142" target="_blank" rel="noopener">lector.js, líneas 136–142<span class="sr-only"> (nueva pestaña)</span></a></figcaption>
+              <pre tabindex="0" aria-label="lector.js, líneas 136–142"><code>function guardarLectura() {
+  try {
+    localStorage.setItem(CLAVE, JSON.stringify(lectura));
+  } catch {
+    // La lectura sigue funcionando cuando el navegador restringe el almacenamiento.
+  }
+}</code></pre>
+            </figure>
+            <dl class="storage-keys">
+              <div><dt>Progreso</dt><dd><code>el-precio-de-la-niebla-v2</code></dd></div>
+              <div><dt>Música</dt><dd><code>el-precio-de-la-niebla-musica-v1</code></dd></div>
+            </dl>
+            <p><code>guardarPreferencias()</code> conserva el volumen y el silencio por separado. Ambos registros están ligados al origen de la web y al perfil del navegador. Si borras sus datos, pierdes el avance guardado en ese perfil.</p>
+            <p class="technical-references">Ver en GitHub
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L93-L134" target="_blank" rel="noopener">Recuperación y migración del progreso<span class="sr-only"> (nueva pestaña)</span></a>,
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L498-L502" target="_blank" rel="noopener">guardado al mostrar la página<span class="sr-only"> (nueva pestaña)</span></a> y
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/musica.js#L19-L39" target="_blank" rel="noopener">preferencias de música<span class="sr-only"> (nueva pestaña)</span></a>.
+            </p>
+          </section>
+
+          <section class="technical-topic" id="archivos" aria-labelledby="heading-archivos">
+            <h3 id="heading-archivos">Manejo de archivos</h3>
+            <p><code>cargarIlustración()</code> elige la versión de cada viñeta según la resolución de lectura. Prueba AVIF si el navegador lo admite y recurre a WebP si falla. <code>recursos</code> mantiene en memoria hasta diez cargas recientes para reutilizarlas al pasar de página.</p>
+            <figure class="code-example">
+              <figcaption><a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L203-L215" target="_blank" rel="noopener">lector.js, líneas 203–215<span class="sr-only"> (nueva pestaña)</span></a></figcaption>
+              <pre tabindex="0" aria-label="lector.js, líneas 203–215"><code>let carga;
+if (typeof ILUSTRACIONES !== &#x27;undefined&#x27;) {
+  carga = cargarImagen(ILUSTRACIONES[clave], prioridad);
+} else {
+  const original = &#x27;assets/vinetas-pagina-completa/&#x27; + clave + &#x27;.webp&#x27;;
+  const carpeta = resolución === 1440 ? &#x27;assets/vinetas-compactas/&#x27; : &#x27;assets/vinetas-avif/&#x27;;
+  const webp = resolución === 1440 ? carpeta + clave + &#x27;.webp&#x27; : original;
+  const cargarWebp = () =&gt; cargarImagen(webp, prioridad);
+  carga = admiteAvif.then(disponible =&gt; disponible
+    ? cargarImagen(carpeta + clave + &#x27;.avif&#x27;, prioridad).catch(cargarWebp)
+    : cargarWebp());
+  if (webp !== original) carga = carga.catch(() =&gt; cargarImagen(original, prioridad));
+}</code></pre>
+            </figure>
+            <p><code>index.html</code> ofrece la banda sonora en OGG y MP3. El botón «Descargar cómic» enlaza a <code>el-precio-de-la-niebla.html</code>, una copia autónoma con las ilustraciones y el audio incorporados. Al abrir ese archivo, el lector usa el objeto <code>ILUSTRACIONES</code> que aparece en el fragmento.</p>
+            <p class="technical-references">Ver en GitHub
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/lector.js#L193-L224" target="_blank" rel="noopener">Carga y caché de ilustraciones<span class="sr-only"> (nueva pestaña)</span></a>,
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/index.html#L104-L107" target="_blank" rel="noopener">formatos de audio<span class="sr-only"> (nueva pestaña)</span></a> y
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/index.html#L49-L55" target="_blank" rel="noopener">enlace de descarga<span class="sr-only"> (nueva pestaña)</span></a>.
+            </p>
+          </section>
+
+          <section class="technical-topic" id="backend" aria-labelledby="heading-backend">
+            <h3 id="heading-backend">Backend</h3>
+            <p>La edición final funciona con alojamiento estático en GitHub Pages. El navegador descarga el HTML, el CSS y el JavaScript, y allí se ejecutan las decisiones, el sonido y el guardado. La arquitectura prescinde de un backend propio y de endpoints para enviar partidas.</p>
+            <figure class="code-example">
+              <figcaption><a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/index.html#L166-L169" target="_blank" rel="noopener">index.html, líneas 166–169<span class="sr-only"> (nueva pestaña)</span></a></figcaption>
+              <pre tabindex="0" aria-label="index.html, líneas 166–169"><code>&lt;script src=&quot;historia-comic.js?v=3&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;paginas.js?v=3&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;lector.js?v=4&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;musica.js&quot;&gt;&lt;/script&gt;</code></pre>
+            </figure>
+            <p><code>reproducirEnContexto()</code> usa <code>fetch(url)</code> para leer el archivo de audio publicado y decodificarlo con Web Audio. La petición descarga el recurso que reproduce el navegador.</p>
+            <p class="technical-references">Ver en GitHub
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/musica.js#L83-L95" target="_blank" rel="noopener">Descarga y decodificación del audio<span class="sr-only"> (nueva pestaña)</span></a>.
+            </p>
+          </section>
+
+          <section class="technical-topic" id="base-de-datos" aria-labelledby="heading-base-datos">
+            <h3 id="heading-base-datos">Base de datos y modelo de la historia</h3>
+            <p>La edición final prescinde de una base de datos. El guion se publica como objetos de JavaScript. <code>ESCENAS</code> contiene el texto y las decisiones, <code>PÁGINAS</code> organiza las viñetas y los destinos, y <code>ROTULACIÓN</code> define los textos que aparecen en la página.</p>
+            <figure class="code-example">
+              <figcaption><a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/historia-comic.js#L1-L3" target="_blank" rel="noopener">historia-comic.js, líneas 1–3<span class="sr-only"> (nueva pestaña)</span></a></figcaption>
+              <pre tabindex="0" aria-label="historia-comic.js, líneas 1–3"><code>const viñeta = (lámina, casilla, descripción, ...texto) =&gt; ({
+  lámina, casilla, descripción, texto,
+});</code></pre>
+            </figure>
+            <p>Cada viñeta tiene una <code>lámina</code> y una <code>casilla</code> que identifican su ilustración, una <code>descripción</code> para el texto alternativo y el <code>texto</code> de la escena. El avance de cada lector se guarda por separado en el almacenamiento local.</p>
+            <p class="technical-references">Ver en GitHub
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/historia-comic.js#L68-L74" target="_blank" rel="noopener">Ejemplo de escena con dos decisiones<span class="sr-only"> (nueva pestaña)</span></a>,
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/paginas.js#L1-L17" target="_blank" rel="noopener">composición de páginas<span class="sr-only"> (nueva pestaña)</span></a> y
+              <a href="https://github.com/Gabiiixx04/NovelaGraficaGabrielPaspuel/blob/ed09c254ced6e608029b32fb2df9c54ae9dc43bb/paginas.js#L64-L86" target="_blank" rel="noopener">rotulación<span class="sr-only"> (nueva pestaña)</span></a>.
+            </p>
+          </section>
+        </div>
+      </section>
+
       </div>
     </div>
   </main>
